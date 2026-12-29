@@ -36,5 +36,7 @@
       "url": "https://arxiv.org/pdf/2502.20229"
     }
   ],
-  "scope": "An explicit construction and another proof of known exploitability in [Rubinstein–Zhao, EC 2024, first question before §1.1, printed p. 3](https://arxiv.org/pdf/2402.08637#page=4). For a reward-based learner with polytope swap regret R and minimum context probability p₀ > 0, a bounded Bayesian game preserves the full reward history and yields total excess at least (R−1)/(2+2/p₀) over optimistic Stackelberg. The game can depend on the transcript. Not a minimum-action result, an auction-only claim or a priority claim."
+  "scope": "An explicit construction and another proof of known exploitability in [Rubinstein–Zhao, EC 2024, first question before §1.1, printed p. 3](https://arxiv.org/pdf/2402.08637#page=4). For a reward-based learner with polytope swap regret R and minimum context probability p₀ > 0, a bounded Bayesian game preserves the full reward history and yields total excess at least (R−1)/(2+2/p₀) over optimistic Stackelberg. The game can depend on the transcript. Not a minimum-action result, an auction-only claim or a priority claim.",
+  "doi": "10.5281/zenodo.25749775",
+  "zenodoDoi": "10.5281/zenodo.25749775"
 }

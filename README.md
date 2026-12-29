@@ -1,5 +1,7 @@
 # Explicit payoff tables from polytope swap regret
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25749775)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 An explicit construction and another proof of known exploitability in [Rubinstein–Zhao, EC 2024, first question before §1.1, printed p. 3](https://arxiv.org/pdf/2402.08637#page=4). For a reward-based learner with polytope swap regret R and minimum context probability p₀ > 0, a bounded Bayesian game preserves the full reward history and yields total excess at least (R−1)/(2+2/p₀) over optimistic Stackelberg. The game can depend on the transcript. Not a minimum-action result, an auction-only claim or a priority claim.
