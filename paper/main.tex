@@ -1,0 +1,328 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.45in}
+\setlength{\oddsidemargin}{.02in}
+\setlength{\textheight}{9.07in}
+\setlength{\topmargin}{-.7in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{[#1]_+}
+\title{Explicit payoff tables from polytope swap regret}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Rubinstein and Zhao proved that linear polytope swap regret
+permits a payoff above the Stackelberg benchmark in a second Bayesian
+game. They asked for a fully explicit construction. We give a finite
+arithmetic procedure and hence another proof of the known existence
+theorem. For total regret $R$ and minimum context probability $p_0>0$,
+the excess is at least $(R-1)/(2+2/p_0)$. The procedure does not
+need $R$. It learns a common randomized deviation and a price for each
+observable marginal. The largest score of these certificates is exactly
+$R$, even though the game can pay only for the action at the realized
+context. No equilibrium or separation oracle is used.
+\end{abstract}
+
+\section{The question and the information available}
+Before Section 1.1, Rubinstein and Zhao \cite[author version, printed
+p.~3, PDF page 4]{rz} ask: \emph{Is there a fully explicit construction
+of $G'$?} This is the first of two questions about their Theorem~1.2.
+We use the precise Theorem~6.4 and Definitions 2.1, 2.7 and 6.1--6.3.
+The question concerns general Bayesian games, not a restriction that
+the new game be a first-price auction. We do not determine the minimum
+number of optimizer actions.
+
+Fix positive integers $M,N,C,T$. The optimizer plays a given pure
+sequence $i_1,\dots,i_T\in[M]$. A context $c\in[C]$ is drawn from
+the prior $p$ each round, privately for the learner. Put
+$p_0=\min_c p_c>0$. Payoffs are in $[-1,1]$. Write
+\[
+ r_t(c,j)=u_L(i_t,j,c),\qquad F=[N]^{[C]},\qquad
+ u_t(f)=\sum_c p_c r_t(c,f(c)).
+\]
+The reward-based learner's distribution $\beta_t$ on plans $F$ is a
+deterministic function of the prior and past full reward arrays.
+This allows random play. Write $x_{tcj}=\Pr_{f\sim\beta_t}[f(c)=j]$
+and $U=\sum_{tcj}p_c x_{tcj}r_t(c,j)$. With $\rho_t\sim x_t$
+meaning \emph{any} distribution on $F$ with the indicated marginals,
+total polytope swap regret is
+\begin{equation}\label{reg}
+ R=\min_{(\rho_t\sim x_t)_t}\ \max_{\pi:F\to F}
+ \sum_{t,f}\rho_t(f)u_t(\pi(f))-U .
+\end{equation}
+The subtraction is outside the sum. One map is shared across time
+and can depend on the entire plan. These finite problems attain their
+optima by compactness and continuity.
+
+\begin{theorem}\label{main}
+From $p,r,x$ alone the procedure below constructs a game with the same
+$N,C,p$, optimizer actions $[T]$, learner payoffs $r_t(c,j)$ on action
+$t$, and optimizer payoffs $w_t(c,j)$ in $[-1,1]$. For its optimistic
+Stackelberg value $V'$ and $S=2+2/p_0$, playing $1,\ldots,T$ gives
+\[
+ \sum_{tcj}p_c x_{tcj}w_t(c,j)-T V'\ \ge\ (R-1)/S .
+\]
+In particular $R=\Omega(T)$ and $p_0=\Omega(1)$ give the requested
+linear excess. There is no dependence on a guessed coefficient in
+either asymptotic condition.
+\end{theorem}
+This is a transcript construction as in Definition 6.2. Given the
+learner and the original sequence one can first evaluate its mixed
+strategies on that history. Induction on time gives the same mixed
+strategies in the new game, since the reward arrays match exactly.
+The optimizer sequence is oblivious. There is no claim about estimating
+the mixed strategies from sampled bids or using one table for all horizons.
+
+\section{Turning a deviation into payments}
+Take a stochastic matrix $q=(q_f(g))_{f,g\in F}$ and prices
+$z_{tcj}\in[0,2]$. Write $z_t(f)=\sum_c z_{tc,f(c)}$ and define
+\begin{align}
+ b_t&=\min_{f\in F}\left\{\sum_g q_f(g)u_t(g)-z_t(f)\right\},\label{offset}\\
+ P(q,z)&=\sum_t b_t+\sum_{tcj}z_{tcj}x_{tcj}-U,\label{score}\\
+ w_t(c,j)&=\big(b_t+z_{tcj}/p_c-r_t(c,j)\big)/S.\label{pay}
+\end{align}
+Here $-1-2C\le b_t\le 1$. Since $C\le 1/p_0$, the numerator
+in \eqref{pay} lies between $-2-2C$ and $2+2/p_0$. Thus the bound
+holds for each realized payment, not just its expectation.
+
+\begin{lemma}\label{cap}
+For any $q,z$ the optimizer receives $P(q,z)/S$ in total on replay
+and $V'\le 0$. Moreover $P(q,z)\le R$.
+\end{lemma}
+\begin{proof}
+Taking expectations in \eqref{pay} gives the replay identity. For
+every pure plan $f$ and row $t$,
+\begin{equation}\label{dom}
+ S\sum_c p_c w_t(c,f(c))=b_t+z_t(f)-u_t(f)
+ \le \sum_g q_f(g)u_t(g)-u_t(f).
+\end{equation}
+If $f$ best responds to a distribution $\mu$ over rows, averaging the
+right side over $\mu$ gives a nonpositive number: $q_f$ is a single
+alternative distribution, independent of $t$. Thus even choosing the
+most favorable best reply cannot help the optimizer. This also works
+for mixtures of tied replies.
+
+Instead average \eqref{dom} under any $\rho_t\sim x_t$ and sum over
+$t$. The left side is $P(q,z)$. The right side is at most the
+maximum swap gain for these couplings: for each $f$ choose a $g$
+maximizing $\sum_t\rho_t(f)u_t(g)$. Now minimize over the couplings.
+\end{proof}
+
+The offset permits a nonlinear map on plans to be tested with a payment
+depending on just one coordinate. A time-dependent $q$ would break
+the best-response argument. A single predetermined coupling of $x_t$
+would not justify \eqref{reg}.
+
+\section{A fixed number of arithmetic steps}
+Put $n=|F|=N^C$, $B=n+TCN$, $d=\max(n,2)$. Use one block of
+options $g\in F$ for each $f$, and one block of options $a\in\{0,2\}$
+for each $(t,c,j)$. Use
+\[
+ m=2TBd,\qquad K=m^2
+\]
+auxiliary iterations. These are offline calculations, not additional
+plays of the game. Break every tie by the first index in lexicographic
+order. Initialize every option residual to zero.
+
+\begin{enumerate}
+\item At the start of an iteration, in each block with residuals $D_e$
+give option $e$ probability proportional to $\pos{D_e}=\max(D_e,0)$;
+use uniform probabilities when their sum vanishes. The plan blocks
+give the rows $q_f$. Set each $z_{tcj}$ equal to its price block's
+mean option.
+\item For each $t$ take a minimizing $f_t$ in \eqref{offset}. Record
+$P(q,z)$ and retain the pair with highest score so far.
+\item Give the options in the two kinds of blocks respectively the
+following rewards:
+\[
+ y_f(g)=\sum_{t:f_t=f}u_t(g),\qquad
+ y_{tcj}(a)=a\big(x_{tcj}-\ind\{f_t(c)=j\}\big).
+\]
+In each block with probabilities $\lambda$ replace $D_e$ by
+$D_e+y(e)-\sum_h\lambda_h y(h)$, simultaneously.
+\end{enumerate}
+After $K$ iterations use \eqref{pay} for the retained pair.
+In particular we keep a \emph{whole} iteration, not a different one
+for each $t$.
+
+Every operation is arithmetic or a comparison, including the scan of
+the explicitly listed plans. With precomputed $u_t(g)$, one iteration
+takes $O(Tn^2+TnC+TCN)$ real operations by direct summation.
+Rational inputs give rational outputs. We assert neither polynomial
+bit complexity nor polynomial dependence on $C$ in the compact
+representation. In particular we do not search the $n^n$ swap maps,
+the couplings or the continuum of mixed commitments.
+
+\begin{lemma}\label{update}
+Over $K$ iterations the sum of the block means falls short of the sum
+for any simultaneous choice of one fixed option per block by at most
+$2TBd\sqrt K$. The bound holds for any positive integer $K$.
+\end{lemma}
+\begin{proof}
+This is the usual positive-regret weighting argument
+\cite{hm,cl}, included to specify the stopping rule.
+In one block put $\delta_e=y(e)-\sum_h\lambda_h y(h)$.
+Always $\sum_e\pos{D_e}\delta_e=0$, including at zero positive
+mass. The range of plan rewards within one block is at most $2T$;
+for the binary blocks it is at most $2$. Using
+\[
+ \pos{x+y}^2\le\pos{x}^2+2\pos{x}y+y^2
+\]
+(by splitting at $x=0$ and $x+y=0$), the potential
+$\sum_e\pos{D_e}^2$ increases by at most $4T^2 d$.
+A fixed option's cumulative advantage is therefore at most
+$2T\sqrt{dK}\le 2Td\sqrt K$. Sum over blocks. This is a deterministic
+calculation; the rewards may depend on all current probabilities.
+\end{proof}
+
+\paragraph{A check with nonlinear swaps.}
+As in the separation problem of \cite[Theorem 8]{mm}, consider two
+equiprobable contexts and binary actions. Play each plan $h$ once,
+on its own row. Context one pays $+1$ for the parity of $h$ and
+$-1$ otherwise; context two pays zero. Every affine change of the
+probability of bit one in context one scores zero in total, since signed parity
+sums to zero against $1,h(1),h(2)$. Thus $U=0$. Take $q_f$ to
+output the parity of $f$ in context one and zero in context two.
+Price each coordinate matching $h$ at one, the others at zero.
+Then $b_h=-3/2$: plan $h$ attains it, and every other plan gets
+at least $-1/2$ before subtracting at most one. So $P=2=R$, since
+no swap can earn more than $1/2$ per row. This checks the certificate,
+not the speed of the update.
+
+\section{Why the prices suffice}
+\begin{lemma}\label{clip}
+Let $\alpha$ be any law on plans with marginals $h_{cj}$ and let
+$x$ be any target array of probability vectors. There is a law
+$\rho\sim x$ such that for every $v:F\to[-1,1]$,
+\[
+ \E_\rho v\le \E_\alpha v+2\sum_{cj}\pos{x_{cj}-h_{cj}}.
+\]
+\end{lemma}
+\begin{proof}
+For each cell $cj$ deduct from every plan $f$ using it the amount
+$\alpha(f)\pos{h_{cj}-x_{cj}}/h_{cj}$, taken as zero if the
+denominator vanishes. Compute all deductions from the original law,
+then clip the remaining mass of each plan at zero. Call the result
+$\kappa$. Each single deduction is at most $\alpha(f)$, so even
+after clipping the retained mass is at most what that deduction alone
+would leave. Hence its cell totals are at most $x_{cj}$.
+The total removed mass $a$ is at most the sum of all deductions,
+$\sum_{cj}\pos{h_{cj}-x_{cj}}=\sum_{cj}\pos{x_{cj}-h_{cj}}$.
+For each context the unfilled cell totals sum to the same $a$.
+If $a>0$, add $a$ times the product of these residual vectors divided
+individually by $a$; if $a=0$, nothing is missing.
+Both laws share $\kappa$, and the remaining two masses of size $a$
+change any such expectation by at most $2a$.
+\end{proof}
+
+\begin{theorem}\label{identity}
+The maximum of \eqref{score} is $R$. After $K$ iterations the best
+recorded score is at least $R-2TBd/\sqrt K$.
+\end{theorem}
+\begin{proof}
+Index iterations by $k$. The sum of their block means in iteration
+$k$ is exactly $P_k+U$: the selected plans in \eqref{offset} incur
+the negative price terms, and the price blocks add the target terms.
+For each $t$, let $\alpha_t$ be the empirical law of the $K$ plans
+$f_t^k$ and $h_{tcj}$ its marginals. Compare simultaneously with
+a fixed map $\pi$ in the plan blocks and price $2$ in exactly
+the cells with $x_{tcj}>h_{tcj}$, zero elsewhere. Their combined
+reward per iteration, averaged over $k$, is
+\[
+ \sum_t \E_{f\sim\alpha_t}u_t(\pi(f))
+       +2\sum_{tcj}\pos{x_{tcj}-h_{tcj}} .
+\]
+Lemma~\ref{clip} gives couplings $\rho_t\sim x_t$ independent of
+$\pi$. The display dominates $\sum_t\E_{\rho_t}u_t(\pi(f))$.
+Take a maximizing map for these repaired laws. By \eqref{reg} this
+last quantity is at least $R+U$. There is no second repair cost:
+the subtracted baseline is the actual $U$, not the empirical plans'
+original reward.
+
+Lemma~\ref{update} now gives the claimed bound on the average score,
+hence on its maximum. Letting $K$ grow proves equality of the
+supremum with $R$ by Lemma~\ref{cap}. The domain is compact and
+the score continuous, so the maximum exists. For Theorem~\ref{main}
+no limit is needed: $K=m^2$ gives error at most one. Apply
+Lemma~\ref{cap} to the retained pair.
+\end{proof}
+
+\paragraph{Repeated rows.}
+For any positive integer $s$ one may round every retained price
+\emph{down} to a multiple of $1/s$ and recompute the offsets.
+They can only increase; the target term decreases by at most $TC/s$.
+Rows with the same reward array and rounded price array now have
+identical payoffs for both players and can be identified, since any
+mixture pushes forward and lifts with unchanged payoffs.
+Thus at most $\min\{T,M(2s+1)^{CN}\}$ actions suffice with lower
+bound $(R-1-TC/s)/S$. This is not an optimal alphabet claim.
+
+\section{Prior proofs and verification boundary}
+Mansour et al.~\cite[Lemmas 1 and 4, Appendix C]{mm} use a swap in
+the ordinary case and a linear transformation for linear swap regret.
+A general plan swap need not induce an affine function of the marginals.
+For example, even for two binary contexts, a swap that sets the first
+action to the equality indicator of the two inputs distinguishes the
+uniform laws on the diagonal and off-diagonal, despite identical
+marginals. The row minorants in \eqref{dom} need not realize this map
+with equality on all plans.
+
+Rubinstein and Zhao \cite[Section 6, Claims 6.5--6.8 and Lemma 6.9]{rz}
+already prove existence. We retain their time labels and exact reward
+replay. They discretize best-response regions, interchange a payoff
+optimization and a distribution over commitment--response pairs, and
+control changes of marginals. Our repair estimate serves a related
+purpose; their procedure fills plans greedily, ours deducts surpluses
+simultaneously. The main change is not this estimate: instead of
+testing commitments we construct payments already dominated by one
+deviation kernel, and price the marginal errors of auxiliary pure
+plans. Neither best-response regions nor their mixtures enter the
+iteration.
+
+Arunachaleswaran et al.~\cite[Theorem 10, Lemma 23 and Theorem 24]{ac}
+use separation from a menu and identify polytope with profile swap
+regret for a suitable time-labelled game. That identification alone
+does not specify bounded context payments. Here prices in a fixed box
+give an exact score formula and a finite stopping rule. This is an
+alternative proof of known exploitability, not a priority claim for
+duality, regret matching, or non-manipulability results.
+
+\paragraph{Formal scope.}
+The independent file \texttt{Key.lean} (Lean and Mathlib 4.36.0)
+proves the row minorant comparison and payment identity, the common
+kernel bound, potential and residual estimates, the simultaneous
+clipping inequalities and shared-mass estimate, and the lower and
+excess implications with their stated hypotheses. In \texttt{lower},
+counts have mass $K$, \texttt{base} is $U$, and \texttt{price} is
+twice the total deficit in counts. The indexing and normalization
+of the updates, cell deductions and product completion, comparator
+identity and choice, derivation of the integer budget, range bounds,
+compactness, compression and the game interpretation are paper
+arguments. This is not an end-to-end formalization.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{rz} A. Rubinstein and J. Zhao.
+\href{https://doi.org/10.1145/3670865.3673613}{Strategizing against No-Regret Learners in First-Price Auctions}.
+ACM EC 2024, 894--921.
+\href{https://arxiv.org/pdf/2402.08637\#page=4}{Author version, question before Section 1.1}.
+\bibitem{mm} Y. Mansour, M. Mohri, J. Schneider and B. Sivan.
+\href{https://proceedings.mlr.press/v178/mansour22a.html}{Strategizing against Learners in Bayesian Games}.
+COLT 2022, PMLR 178, 5221--5252.
+\bibitem{ac} E. R. Arunachaleswaran, N. Collina, Y. Mansour, M. Mohri,
+J. Schneider and B. Sivan.
+\href{https://doi.org/10.1145/3736252.3742511}{Swap Regret and Correlated Equilibria Beyond Normal-Form Games}.
+ACM EC 2025, 130--157. \href{https://arxiv.org/pdf/2502.20229}{Full version}.
+\bibitem{hm} S. Hart and A. Mas-Colell.
+\href{https://doi.org/10.1111/1468-0262.00153}{A simple adaptive procedure leading to correlated equilibrium}.
+Econometrica 68 (2000), 1127--1150.
+\bibitem{cl} N. Cesa-Bianchi and G. Lugosi.
+Prediction, Learning, and Games. Cambridge University Press, 2006.
+\end{thebibliography}
+\end{document}

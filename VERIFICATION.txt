@@ -1,0 +1,14 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'SwapTable.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapTable.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapTable.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapTable.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapTable.option_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapTable.refill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapTable.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapTable.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapTable.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapTable.minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapTable.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
